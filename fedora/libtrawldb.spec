@@ -32,7 +32,8 @@ C library to interact with trawl.
    | sort -u | sed -E 's|^(/etc/.*)$|%config(noreplace) \1|') > libtrawldb.files
 
 %files -f libtrawldb.files
+%dir /usr/include/trawldb
 
 %changelog
-* Fri Nov 20 2026 Joseph Moon <joemoonmeta@meta.com> - 0.1.1-1
+* Sat Dec 05 2026 Joseph Moon <joemoonmeta@meta.com> - 0.1.1-1
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
