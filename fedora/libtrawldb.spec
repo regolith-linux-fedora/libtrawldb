@@ -17,6 +17,14 @@ Requires:       trawld
 %description
 C library to interact with trawl.
 
+%package devel
+Summary:        Development files for %{name}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+
+%description devel
+The %{name}-devel package contains the header files, the library link and the
+pkg-config file for developing applications that use %{name}.
+
 %prep
 %autosetup -n %{name}-%{version}
 
@@ -30,10 +38,15 @@ C library to interact with trawl.
 (cd %{buildroot} && find . \( -type f -o -type l \) | sed 's|^\.||' \
    | sed -E 's|^(/usr/lib/python3[^/]*/site-packages/[^/]+)/.*|\1|; s|^(/usr/share/man/.*)$|\1*|' \
    | sort -u | sed -E 's|^(/etc/.*)$|%config(noreplace) \1|') > libtrawldb.files
+# devel_split: development files go to %{name}-devel
+grep -E '^(%{_includedir}/|%{_libdir}/[^/]+\.so$|%{_libdir}/pkgconfig/|%{_datadir}/pkgconfig/|%{_datadir}/vala/vapi/|%{_datadir}/gir-1\.0/)' libtrawldb.files > libtrawldb-devel.files
+grep -vE '^(%{_includedir}/|%{_libdir}/[^/]+\.so$|%{_libdir}/pkgconfig/|%{_datadir}/pkgconfig/|%{_datadir}/vala/vapi/|%{_datadir}/gir-1\.0/)' libtrawldb.files > libtrawldb.files.runtime && mv libtrawldb.files.runtime libtrawldb.files
 
 %files -f libtrawldb.files
+
+%files devel -f libtrawldb-devel.files
 %dir /usr/include/trawldb
 
 %changelog
-* Sat Dec 05 2026 Joseph Moon <joemoonmeta@meta.com> - 0.1.1-1
+* Sun Dec 06 2026 Joseph Moon <joemoonmeta@meta.com> - 0.1.1-1
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
