@@ -32,6 +32,9 @@ pkg-config file for developing applications that use %{name}.
 %set_build_flags
 %make_build -f fedora/Makefile build MESON_FLAGS="--buildtype=plain"
 
+%check
+make -f fedora/Makefile check
+
 %install
 %make_install -f fedora/Makefile PREFIX=%{_prefix} LIBDIR=%{_libdir} SYSCONFDIR=%{_sysconfdir}
 # single-binary compiled package: own everything the build installed
@@ -48,5 +51,5 @@ grep -vE '^(%{_includedir}/|%{_libdir}/[^/]+\.so$|%{_libdir}/pkgconfig/|%{_datad
 %dir /usr/include/trawldb
 
 %changelog
-* Sun Dec 06 2026 Joseph Moon <joemoonmeta@meta.com> - 0.1.1-1
+* Mon Dec 07 2026 Joseph Moon <joemoonmeta@meta.com> - 0.1.1-1
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
